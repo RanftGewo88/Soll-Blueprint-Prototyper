@@ -1,0 +1,68 @@
+{
+  "hinweis": "Erfundener Beispielprozess. Keine echten Prozess- oder Personendaten.",
+  "prozess": {
+    "name": "Reparaturmeldung bearbeiten (Beispiel)",
+    "fachbereich": "Beispiel-Fachbereich Bestandsmanagement",
+    "verantwortlicheRolle": "Teamleitung Kundenservice",
+    "ausloeser": "Eine Mietpartei meldet einen Schaden in der Wohnung.",
+    "ergebnis": "Der Schaden ist behoben und die Meldung abgeschlossen.",
+    "nutzergruppe": "Mietparteien mit einem Reparaturanliegen; Kundenservice; beauftragte Handwerksbetriebe",
+    "ziel": "Reparaturen schneller und mit weniger Rückfragen abschließen."
+  },
+  "schritte": [
+    {
+      "bezeichnung": "Schaden melden",
+      "rolle": "Mietpartei",
+      "kundenaktion": "Meldet den Schaden per Telefon, Mail oder Mieterportal.",
+      "frontstage": "Kundenservice nimmt die Meldung entgegen.",
+      "backstage": "Meldung wird im System erfasst.",
+      "unterstuetzung": "ERP-System (Platzhalter), Mieterportal",
+      "painpoint": "Angaben sind oft unvollständig, Rückfragen nötig."
+    },
+    {
+      "bezeichnung": "Meldung prüfen",
+      "rolle": "Kundenservice",
+      "kundenaktion": "Wartet auf Rückmeldung.",
+      "frontstage": "Bestätigt den Eingang der Meldung.",
+      "backstage": "Prüft Zuständigkeit und Dringlichkeit.",
+      "unterstuetzung": "Prüfliste Dringlichkeit",
+      "painpoint": ""
+    },
+    {
+      "bezeichnung": "Auftrag vergeben",
+      "rolle": "Technisches Objektmanagement",
+      "kundenaktion": "",
+      "frontstage": "",
+      "backstage": "Erteilt den Auftrag an einen Handwerksbetrieb.",
+      "unterstuetzung": "Rahmenverträge, Auftragsmodul",
+      "painpoint": "Medienbruch zwischen Meldung und Auftrag."
+    },
+    {
+      "bezeichnung": "Termin abstimmen",
+      "rolle": "Handwerksbetrieb",
+      "kundenaktion": "Vereinbart einen Termin.",
+      "frontstage": "Handwerksbetrieb meldet sich bei der Mietpartei.",
+      "backstage": "Termin wird im Auftrag vermerkt.",
+      "unterstuetzung": "Terminplanung des Betriebs",
+      "painpoint": "Mehrere Anläufe bis zum Termin."
+    },
+    {
+      "bezeichnung": "Reparatur ausführen",
+      "rolle": "Handwerksbetrieb",
+      "kundenaktion": "Ermöglicht den Zugang zur Wohnung.",
+      "frontstage": "Handwerksbetrieb führt die Reparatur aus.",
+      "backstage": "Rückmeldung und Rechnung an die Gewobag.",
+      "unterstuetzung": "Auftragsmodul",
+      "painpoint": ""
+    },
+    {
+      "bezeichnung": "Abschluss",
+      "rolle": "Kundenservice",
+      "kundenaktion": "Erhält eine Abschlussinformation.",
+      "frontstage": "Kundenservice informiert über den Abschluss.",
+      "backstage": "Meldung wird geschlossen, Rechnung geprüft.",
+      "unterstuetzung": "ERP-System (Platzhalter)",
+      "painpoint": "Mietpartei erfährt oft nicht, dass der Vorgang abgeschlossen ist."
+    }
+  ]
+}

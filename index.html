@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Ist-Blueprint – Soll-Blueprint Prototyper</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/uebersicht.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopf">
+    <p class="produkt">Soll-Blueprint Prototyper</p>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="./index.html" aria-current="page">Ist-Blueprint</a></li>
+        <li><a href="./erfassung.html">Prozess erfassen</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <p class="banner" role="note">Prototyp – nur erfundene Testdaten, nicht für den Betrieb.</p>
+    <h1>Ist-Service-Blueprint</h1>
+    <p>Die Übersicht zeigt einen Prozess auf vier Ebenen: Kundenaktion, Frontstage, Backstage und Unterstützung. Standardmäßig wird ein erfundener Beispielprozess geladen.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section id="steckbrief" aria-label="Prozesssteckbrief"></section>
+    <section id="blueprint" aria-label="Blueprint"></section>
+
+    <section class="karte">
+      <h2>Eigene Datei anzeigen</h2>
+      <p>Eine im Formular exportierte JSON-Datei kann hier geöffnet werden. Sie wird nur im Browser gelesen und nirgendwohin übertragen.</p>
+      <label for="datei">JSON-Datei wählen</label>
+      <input id="datei" type="file" accept="application/json,.json">
+    </section>
+  </main>
+</body>
+</html>

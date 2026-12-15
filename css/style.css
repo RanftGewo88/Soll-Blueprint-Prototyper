@@ -1,0 +1,147 @@
+/* Design-Tokens. Platzhalterwerte: vor einer Nutzung durch andere durch das Gewobag-Corporate-Design ersetzen. */
+:root {
+  color-scheme: light dark;
+  --farbe-text: #1a1a1a;
+  --farbe-text-leise: #555;
+  --farbe-hintergrund: #ffffff;
+  --farbe-flaeche: #f3f4f6;
+  --farbe-rand: #c9ccd1;
+  --farbe-akzent: #005a9c;
+  --farbe-akzent-text: #ffffff;
+  --farbe-fehler: #b00020;
+  --farbe-hinweis: #fff4ce;
+  --ebene-kunde: #e6f0fa;
+  --ebene-front: #eaf6ec;
+  --ebene-back: #f4eefa;
+  --ebene-support: #f5f5f5;
+  --painpoint: #fde8e8;
+  --schrift: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --abstand: 1rem;
+  --radius: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --farbe-text: #ececec;
+    --farbe-text-leise: #b5b5b5;
+    --farbe-hintergrund: #16181b;
+    --farbe-flaeche: #22252a;
+    --farbe-rand: #464a52;
+    --farbe-akzent: #6cb4f0;
+    --farbe-akzent-text: #0b1620;
+    --farbe-fehler: #ff8a8a;
+    --farbe-hinweis: #3b3416;
+    --ebene-kunde: #1d2c3b;
+    --ebene-front: #1d3324;
+    --ebene-back: #2c2238;
+    --ebene-support: #26282c;
+    --painpoint: #43201f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--farbe-text);
+  background: var(--farbe-hintergrund);
+}
+
+main { max-width: 72rem; margin: 0 auto; padding: var(--abstand); }
+
+a { color: var(--farbe-akzent); }
+
+:focus-visible { outline: 3px solid var(--farbe-akzent); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--abstand); top: var(--abstand); background: var(--farbe-hintergrund); padding: .5rem; z-index: 10; }
+
+.kopf {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .5rem var(--abstand); border-bottom: 1px solid var(--farbe-rand); background: var(--farbe-flaeche);
+}
+.produkt { margin: 0; font-weight: 700; }
+.kopf ul { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.kopf a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; border-radius: var(--radius); text-decoration: none; }
+.kopf a[aria-current="page"] { background: var(--farbe-akzent); color: var(--farbe-akzent-text); }
+
+.banner { background: var(--farbe-hinweis); padding: .5rem .75rem; border-radius: var(--radius); }
+.status { color: var(--farbe-text-leise); min-height: 1.5em; }
+.leer { color: var(--farbe-text-leise); font-style: italic; }
+
+.karte, fieldset {
+  border: 1px solid var(--farbe-rand); border-radius: var(--radius); padding: var(--abstand); margin: 0 0 var(--abstand);
+}
+legend { font-weight: 700; padding: 0 .25rem; }
+
+.steckbrief { display: grid; grid-template-columns: 1fr; gap: .25rem 1rem; }
+.steckbrief dt { font-weight: 700; }
+.steckbrief dd { margin: 0 0 .5rem; }
+@media (min-width: 40rem) {
+  .steckbrief { grid-template-columns: max-content 1fr; }
+  .steckbrief dd { margin: 0; }
+}
+
+/* Formular */
+.feld { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; }
+label { font-weight: 600; }
+input, textarea {
+  font: inherit; color: inherit; background: var(--farbe-hintergrund);
+  border: 1px solid var(--farbe-rand); border-radius: var(--radius); padding: .5rem; min-height: 44px; width: 100%;
+}
+input[type="file"] { border: none; padding-left: 0; }
+[aria-invalid="true"] { border-color: var(--farbe-fehler); border-width: 2px; }
+.hilfe { color: var(--farbe-text-leise); font-size: .9rem; }
+.feldfehler { color: var(--farbe-fehler); font-size: .9rem; font-weight: 600; }
+.feldfehler:empty { display: none; }
+
+.fehlerbox { border: 2px solid var(--farbe-fehler); border-radius: var(--radius); padding: .5rem var(--abstand); margin-bottom: var(--abstand); }
+.fehlerbox h2 { margin: 0; font-size: 1.1rem; color: var(--farbe-fehler); }
+
+.schritte { list-style: none; padding: 0; margin: 0; }
+.schritt { border-top: 1px solid var(--farbe-rand); padding-top: .75rem; margin-bottom: .75rem; }
+.schritt-kopf { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.schritt-nr { margin: 0; font-size: 1rem; }
+.raster { display: grid; grid-template-columns: 1fr; gap: 0 1rem; }
+@media (min-width: 48rem) {
+  .raster { grid-template-columns: 1fr 1fr; }
+  .raster .breit { grid-column: 1 / -1; }
+}
+
+button {
+  font: inherit; min-height: 44px; padding: 0 1rem; border-radius: var(--radius); cursor: pointer;
+  border: 2px solid var(--farbe-akzent);
+}
+.primaer { background: var(--farbe-akzent); color: var(--farbe-akzent-text); font-weight: 700; }
+.sekundaer { background: transparent; color: var(--farbe-akzent); }
+.link { border: none; background: none; color: var(--farbe-akzent); text-decoration: underline; padding: 0 .25rem; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.ergebnis { margin-top: 2rem; }
+
+/* Blueprint */
+.blueprint-scroll { overflow-x: auto; border: 1px solid var(--farbe-rand); border-radius: var(--radius); margin: var(--abstand) 0; }
+.blueprint { border-collapse: collapse; min-width: 100%; }
+.blueprint caption { text-align: left; padding: .5rem; color: var(--farbe-text-leise); font-size: .9rem; }
+.blueprint th, .blueprint td { border: 1px solid var(--farbe-rand); padding: .5rem; vertical-align: top; text-align: left; min-width: 11rem; }
+.blueprint thead th { background: var(--farbe-flaeche); }
+.blueprint tbody th { min-width: 8rem; position: sticky; left: 0; background: var(--farbe-flaeche); z-index: 1; }
+.blueprint .nr {
+  display: inline-flex; justify-content: center; align-items: center; width: 1.6rem; height: 1.6rem;
+  border-radius: 50%; background: var(--farbe-akzent); color: var(--farbe-akzent-text); font-size: .85rem;
+}
+.blueprint .rolle { display: block; font-weight: 400; color: var(--farbe-text-leise); font-size: .9rem; }
+.ebene-kundenaktion td { background: var(--ebene-kunde); }
+.ebene-frontstage td { background: var(--ebene-front); }
+.ebene-backstage td { background: var(--ebene-back); }
+.ebene-unterstuetzung td { background: var(--ebene-support); }
+/* Sichtbarkeitslinie zwischen Frontstage und Backstage */
+.ebene-backstage th, .ebene-backstage td { border-top: 3px dashed var(--farbe-text-leise); }
+.painpoint { display: block; background: var(--painpoint); border-left: 4px solid var(--farbe-fehler); padding: .25rem .5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
