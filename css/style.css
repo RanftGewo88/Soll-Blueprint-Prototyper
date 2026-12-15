@@ -184,3 +184,85 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* ---------- Reiter und Vorgang ---------- */
+.kopf a { font-weight: 500; }
+.vorgang {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1rem;
+  padding: .75rem var(--abstand); background: var(--farbe-oberflaeche); border-bottom: 1px solid var(--farbe-rand);
+}
+.vorgang-felder { display: flex; flex-wrap: wrap; gap: 0 1rem; flex: 1 1 28rem; }
+.vorgang-felder .feld { flex: 1 1 12rem; margin-bottom: 0; }
+.vorgang .status { flex-basis: 100%; margin: 0; }
+.aktionen { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .5rem 0; }
+.banner p { margin: 0 0 .5rem; }
+
+/* ---------- Soll ---------- */
+.zwei-spalten { display: grid; grid-template-columns: 1fr; gap: 1rem 2rem; }
+@media (min-width: 48rem) { .zwei-spalten { grid-template-columns: 1fr 1fr; } }
+.zwei-spalten h3 { margin-top: 0; }
+.eintraege { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.eintraege li { margin-bottom: .5rem; }
+.eintrag-kopf { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+
+.marke {
+  display: inline-block; font-size: .8rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px;
+  background: var(--farbe-flaeche); color: var(--farbe-text);
+}
+.kat-verbesserung { background: var(--primary-100); color: var(--primary-800); }
+.kat-automatisierung { background: var(--success-100); color: var(--success-800); }
+.kat-qualitygate { background: var(--warning-200); color: var(--warning-800); }
+.kat-iks { background: var(--accent-100); color: var(--accent-700); }
+
+.filter { margin: .5rem 0; }
+.filter label { font-weight: 400; display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
+.filter input { width: auto; min-height: 0; }
+.vorschlag-gruppe h3 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.vorschlag-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.vorschlag { border: 1px solid var(--farbe-rand); border-radius: var(--radius); padding: .75rem; background: var(--farbe-oberflaeche); }
+.vorschlag h4 { margin: .5rem 0 .25rem; font-size: 1rem; }
+.vorschlag p { margin: .25rem 0; }
+.vorschlag-kopf { display: flex; flex-wrap: wrap; gap: .25rem; }
+.status-angenommen { border: 2px solid var(--success-650); }
+.status-abgelehnt { opacity: .65; }
+
+.gefahr { background: transparent; color: var(--farbe-fehler); border: 1.5px solid var(--farbe-fehler); font-weight: 600; }
+.gefahr.aktiv { background: var(--error-50); color: var(--error-800); }
+.mini { min-width: 44px; padding: 0; background: transparent; color: var(--farbe-link); border: 1.5px solid var(--farbe-outline-rand); }
+.mini.gefahr { color: var(--farbe-fehler); border-color: var(--farbe-fehler); }
+.spalten-aktionen { display: flex; gap: .25rem; margin-top: .5rem; }
+
+.blueprint.soll th input { margin-top: .35rem; font-weight: 600; }
+.blueprint.soll th input + input { font-weight: 400; }
+.blueprint.soll td { min-width: 13rem; }
+.blueprint.soll textarea { min-height: 4.5rem; resize: vertical; }
+.ebene-painpoint td { background: var(--painpoint); }
+.ebene-massnahmen td { background: var(--farbe-oberflaeche); }
+.massnahmen { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+
+/* ---------- BPMN ---------- */
+.bpmn-scroll { overflow: auto; border: 1px solid var(--farbe-rand); border-radius: var(--radius); background: #FFFFFF; margin: var(--abstand) 0; max-height: 75vh; }
+.bpmn { display: block; font-family: var(--schrift); }
+.bpmn .pool, .bpmn .bahn { fill: none; stroke: var(--neutral-700); stroke-width: 1.2; }
+.bpmn .pool-kopf { fill: var(--primary-50); stroke: var(--neutral-700); stroke-width: 1.2; }
+.bpmn .bahn-linie { stroke: var(--neutral-700); stroke-width: 1; }
+.bpmn .pool-text { font-size: 13px; font-weight: 700; fill: var(--neutral-800); }
+.bpmn .bahn-text { font-size: 12px; fill: var(--neutral-800); }
+.bpmn .task { fill: #FFFFFF; stroke: var(--primary-700); stroke-width: 1.6; }
+.bpmn .task-text { font-size: 12px; fill: var(--neutral-800); }
+.bpmn .event { fill: #FFFFFF; stroke: var(--success-650); stroke-width: 2; }
+.bpmn .event.ende { stroke: var(--error-650); stroke-width: 4; }
+.bpmn .gateway { fill: var(--warning-100); stroke: var(--warning-800); stroke-width: 1.6; }
+.bpmn .gateway-x { stroke: var(--warning-800); stroke-width: 3; }
+.bpmn .label-text { font-size: 11px; fill: var(--neutral-700); }
+.bpmn .fluss { fill: none; stroke: var(--neutral-800); stroke-width: 1.4; }
+.bpmn .pfeilspitze { fill: var(--neutral-800); }
+.bpmn .fluss-text { font-size: 11px; fill: var(--neutral-700); }
+.bpmn .assoziation { stroke: var(--neutral-500); stroke-dasharray: 4 3; }
+.bpmn .anmerkung-flaeche { fill: var(--error-50); }
+.bpmn .anmerkung { fill: none; stroke: var(--error-650); stroke-width: 1.6; }
+.bpmn .anmerkung-text { font-size: 11px; fill: var(--neutral-800); }
+
+/* ---------- Dialog ---------- */
+dialog { border: 1px solid var(--farbe-rand); border-radius: var(--radius); background: var(--farbe-oberflaeche); color: var(--farbe-text); max-width: min(32rem, 92vw); }
+dialog::backdrop { background: rgb(0 0 0 / .4); }

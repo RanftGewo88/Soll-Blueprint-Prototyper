@@ -1,10 +1,11 @@
-import { renderBlueprint, renderSteckbrief } from './blueprint.js';
+// Erfassungsformular: Pflichtfeldprüfung und Übernahme als Ist-Stand.
+
+const FELDER = ['name', 'fachbereich', 'verantwortlicheRolle', 'ausloeser', 'ergebnis', 'nutzergruppe', 'ziel'];
 
 const form = document.getElementById('erfassung');
 const schrittListe = document.getElementById('schritte');
 const vorlage = document.getElementById('schritt-vorlage');
 const fehlerBox = document.getElementById('fehler');
-const auswertung = document.getElementById('auswertung');
 
 // Prüfregel: leer oder als „unklar“ markiert = Rückfrage nötig.
 function pruefeFeld(feld) {
@@ -34,7 +35,6 @@ function verdrahte(feld) {
   hinweis.setAttribute('aria-live', 'polite');
   feld.insertAdjacentElement('afterend', hinweis);
   feld.setAttribute('aria-describedby', [feld.getAttribute('aria-describedby'), fehlerId].filter(Boolean).join(' '));
-  // Sofortige Prüfung beim Verlassen des Feldes, danach bei jeder Eingabe.
   feld.addEventListener('blur', () => zeigeFeldfehler(feld));
   feld.addEventListener('input', () => {
     if (feld.getAttribute('aria-invalid') === 'true') zeigeFeldfehler(feld);
@@ -48,13 +48,14 @@ function nummeriere() {
   });
 }
 
-function neuerSchritt() {
+function neuerSchritt(werte = {}) {
   const li = vorlage.content.firstElementChild.cloneNode(true);
-  const id = `s${Date.now()}${Math.floor(Math.random() * 1000)}`;
+  const id = `s${++zaehler}`;
   li.querySelectorAll('[data-feld]').forEach((feld) => {
     feld.id = `${id}-${feld.dataset.feld}`;
     const label = li.querySelector(`label[data-fuer="${feld.dataset.feld}"]`);
     if (label) label.htmlFor = feld.id;
+    feld.value = werte[feld.dataset.feld] || '';
     verdrahte(feld);
   });
   li.querySelector('.entfernen').addEventListener('click', () => {
@@ -70,65 +71,42 @@ function neuerSchritt() {
 function sammleDaten() {
   const fd = new FormData(form);
   const prozess = {};
-  for (const key of ['name', 'fachbereich', 'verantwortlicheRolle', 'ausloeser', 'ergebnis', 'nutzergruppe', 'ziel']) {
-    prozess[key] = String(fd.get(key) || '').trim();
-  }
+  for (const key of FELDER) prozess[key] = String(fd.get(key) || '').trim();
   const schritte = [...schrittListe.children].map((li) => {
     const s = {};
     li.querySelectorAll('[data-feld]').forEach((f) => (s[f.dataset.feld] = f.value.trim()));
     return s;
   });
-  return { hinweis: 'Mit dem Prototyp erfasst. Nur fiktive Daten.', prozess, schritte };
+  return { prozess, schritte };
 }
 
-function exportiere(daten) {
-  const blob = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `prozess-${(daten.prozess.name || 'entwurf').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-')}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-form.querySelectorAll('input, textarea').forEach((f) => {
-  if (!f.closest('template')) verdrahte(f);
-});
-neuerSchritt();
-
-document.getElementById('schritt-hinzu').addEventListener('click', () => {
-  neuerSchritt().querySelector('[data-feld]').focus();
-});
-
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const felder = [...form.querySelectorAll('input, textarea')];
-  const fehlerhaft = felder.filter((f) => zeigeFeldfehler(f));
-
-  if (fehlerhaft.length) {
-    fehlerBox.hidden = false;
-    fehlerBox.querySelector('p').textContent =
-      `${fehlerhaft.length} Pflichtangabe(n) fehlen oder sind als „unklar“ markiert. Bitte ergänzen.`;
-    fehlerBox.focus();
-    auswertung.hidden = true;
-    return;
-  }
+/** Formular mit einem Ist-Stand füllen. */
+export function fuelleFormular(ist) {
+  for (const key of FELDER) form.elements[key].value = ist.prozess?.[key] || '';
+  form.querySelectorAll('[aria-invalid]').forEach((f) => f.setAttribute('aria-invalid', 'false'));
+  form.querySelectorAll('.feldfehler').forEach((h) => (h.textContent = ''));
+  schrittListe.replaceChildren();
+  (ist.schritte?.length ? ist.schritte : [{}]).forEach((s) => neuerSchritt(s));
   fehlerBox.hidden = true;
+}
 
-  const daten = sammleDaten();
-  renderSteckbrief(document.getElementById('auswertung-steckbrief'), daten.prozess);
-  renderBlueprint(document.getElementById('auswertung-blueprint'), daten.schritte);
-  auswertung.hidden = false;
-  auswertung.querySelector('h2').focus();
-  document.getElementById('export').onclick = () => exportiere(daten);
-  const kopierStatus = document.getElementById('kopier-status');
-  kopierStatus.textContent = '';
-  document.getElementById('kopieren').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(daten, null, 2));
-      kopierStatus.textContent = 'JSON in die Zwischenablage kopiert.';
-    } catch {
-      kopierStatus.textContent = 'Kopieren wurde vom Browser blockiert.';
+/** @param {(daten:{prozess:object,schritte:object[]}) => void} beiUebernahme */
+export function initErfassung(beiUebernahme) {
+  form.querySelectorAll('input, textarea').forEach((f) => verdrahte(f));
+  document.getElementById('schritt-hinzu').addEventListener('click', () => {
+    neuerSchritt().querySelector('[data-feld]').focus();
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fehlerhaft = [...form.querySelectorAll('input, textarea')].filter((f) => zeigeFeldfehler(f));
+    if (fehlerhaft.length) {
+      fehlerBox.hidden = false;
+      fehlerBox.querySelector('p').textContent =
+        `${fehlerhaft.length} Pflichtangabe(n) fehlen oder sind als „unklar“ markiert. Bitte ergänzen.`;
+      fehlerBox.focus();
+      return;
     }
-  };
-});
+    fehlerBox.hidden = true;
+    beiUebernahme(sammleDaten());
+  });
+}

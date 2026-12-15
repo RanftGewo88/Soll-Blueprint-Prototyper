@@ -3,40 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
-  <title>Ist-Blueprint – Soll-Blueprint Prototyper</title>
-  <meta name="claude:search" content="Prototyp für Prozess- und Service Design: zeigt einen erfundenen Beispielprozess als Ist-Service-Blueprint mit den Ebenen Kundenaktion, Frontstage, Backstage, Unterstützung und Painpoints. Farbige Tabelle je Prozessschritt, dazu ein Formular zur Prozesserfassung.">
+  <title>Soll-Blueprint Prototyper</title>
+  <meta name="claude:search" content="Prototyp für Prozess- und Service Design mit Reitern: Prozess erfassen, Ist-Service-Blueprint, Ist-Prozess als BPMN-2.0-Grafik mit XML-Export für Signavio und bearbeitbarer Soll-Blueprint. Probleme und Ziele eingeben, Vorschläge zu Verbesserung, Automatisierung, Quality Gates und IKS annehmen oder ablehnen. Vorgänge je Fachbereich in eigene Ordner speichern.">
   <link rel="stylesheet" href="./css/style.css">
-  <script type="module" src="./js/uebersicht.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="kopf">
     <p class="produkt">Soll-Blueprint Prototyper</p>
-    <nav aria-label="Hauptnavigation">
+    <nav aria-label="Reiter">
       <ul>
-        <li><a href="./index.html" aria-current="page">Ist-Blueprint</a></li>
-        <li><a href="./erfassung.html">Prozess erfassen</a></li>
+        <li><a href="#erfassen" data-reiter="erfassen">1 Erfassen</a></li>
+        <li><a href="#ist-blueprint" data-reiter="ist-blueprint">2 Ist-Blueprint</a></li>
+        <li><a href="#ist-bpmn" data-reiter="ist-bpmn">3 Ist-BPMN</a></li>
+        <li><a href="#soll-blueprint" data-reiter="soll-blueprint">4 Soll-Blueprint</a></li>
       </ul>
     </nav>
   </header>
 
+  <section class="vorgang" aria-label="Vorgang">
+    <div class="vorgang-felder">
+      <div class="feld">
+        <label for="vorgang-name">Vorgang</label>
+        <input id="vorgang-name" autocomplete="off" placeholder="Name des Vorgangs">
+      </div>
+      <div class="feld">
+        <label for="vorgang-fb">Fachbereich</label>
+        <input id="vorgang-fb" autocomplete="off" placeholder="z. B. Bestandsmanagement">
+      </div>
+    </div>
+    <div class="aktionen">
+      <button type="button" id="vorgang-neu" class="sekundaer">Neuer Vorgang</button>
+      <button type="button" id="vorgang-oeffnen" class="sekundaer">Vorgang öffnen</button>
+      <button type="button" id="vorgang-speichern" class="primaer">Vorgang speichern</button>
+      <button type="button" id="vorgang-speichern-unter" class="link">Anderen Zielordner wählen</button>
+      <input id="vorgang-datei" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p id="vorgang-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
   <main id="inhalt">
-    <p class="banner" role="note">Prototyp – nur erfundene Testdaten, nicht für den Betrieb.</p>
-    <h1>Ist-Service-Blueprint</h1>
-    <p>Die Übersicht zeigt einen Prozess auf vier Ebenen: Kundenaktion, Frontstage, Backstage und Unterstützung. Standardmäßig wird ein erfundener Beispielprozess geladen.</p>
+    <p class="banner" role="note">Prototyp – nur erfundene Testdaten, nicht für den Betrieb. Rollen und Nutzergruppen beschreiben, nie einzelne Personen.</p>
 
-    <p id="status" class="status" role="status" aria-live="polite"></p>
-    <section id="steckbrief" aria-label="Prozesssteckbrief"></section>
-    <section id="blueprint" aria-label="Blueprint"></section>
+    <!-- 1 Erfassen -->
+    <section id="ansicht-erfassen" class="ansicht" hidden>
+      <h1 tabindex="-1">Prozess erfassen</h1>
+      <p>Pflichtfelder sind mit * markiert. Ist eine Angabe noch offen, trage „unklar“ ein: Das Feld wird dann als Rückfrage markiert.</p>
 
-    <section class="karte">
-      <h2>Eigene Datei anzeigen</h2>
-      <p>Eine im Formular exportierte JSON-Datei kann hier geöffnet werden. Sie wird nur im Browser gelesen und nirgendwohin übertragen.</p>
-      <label for="datei">JSON-Datei wählen</label>
-      <input id="datei" type="file" accept="application/json,.json">
+      <div id="fehler" class="fehlerbox" role="alert" tabindex="-1" hidden>
+        <h2>Formular unvollständig</h2>
+        <p></p>
+      </div>
+
+      <form id="erfassung" novalidate>
+        <fieldset>
+          <legend>Prozesssteckbrief</legend>
+          <div class="feld">
+            <label for="name">Prozessname *</label>
+            <input id="name" name="name" required autocomplete="off">
+          </div>
+          <div class="feld">
+            <label for="fachbereich">Fachbereich *</label>
+            <input id="fachbereich" name="fachbereich" required autocomplete="off">
+          </div>
+          <div class="feld">
+            <label for="verantwortlicheRolle">Prozessverantwortliche Rolle *</label>
+            <input id="verantwortlicheRolle" name="verantwortlicheRolle" required autocomplete="off" aria-describedby="hilfe-rolle">
+            <span id="hilfe-rolle" class="hilfe">Die Rolle, z. B. „Teamleitung Kundenservice“, keinen Namen.</span>
+          </div>
+          <div class="feld">
+            <label for="ausloeser">Auslöser (Startereignis) *</label>
+            <textarea id="ausloeser" name="ausloeser" rows="2" required aria-describedby="hilfe-ausloeser"></textarea>
+            <span id="hilfe-ausloeser" class="hilfe">Was startet den Prozess?</span>
+          </div>
+          <div class="feld">
+            <label for="ergebnis">Ergebnis (Endereignis) *</label>
+            <textarea id="ergebnis" name="ergebnis" rows="2" required aria-describedby="hilfe-ergebnis"></textarea>
+            <span id="hilfe-ergebnis" class="hilfe">Woran erkennt man, dass der Prozess abgeschlossen ist?</span>
+          </div>
+          <div class="feld">
+            <label for="nutzergruppe">Nutzergruppe(n) *</label>
+            <textarea id="nutzergruppe" name="nutzergruppe" rows="2" required aria-describedby="hilfe-nutzer"></textarea>
+            <span id="hilfe-nutzer" class="hilfe">Wer ist beteiligt oder betroffen? Gruppen beschreiben, keine Daten einzelner Personen.</span>
+          </div>
+          <div class="feld">
+            <label for="ziel">Zielsetzung</label>
+            <textarea id="ziel" name="ziel" rows="2"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Prozessschritte</legend>
+          <p class="hilfe">Ein Schritt je Spalte im Blueprint und je Aufgabe im BPMN. Jeder Schritt braucht eine Bezeichnung und eine ausführende Rolle (wird zur Bahn im BPMN).</p>
+          <ol id="schritte" class="schritte"></ol>
+          <button type="button" id="schritt-hinzu" class="sekundaer">+ Schritt hinzufügen</button>
+        </fieldset>
+
+        <button type="submit" class="primaer">Prüfen und als Ist-Stand übernehmen</button>
+      </form>
+
+      <template id="schritt-vorlage">
+        <li class="schritt">
+          <div class="schritt-kopf">
+            <h3 class="schritt-nr">Schritt</h3>
+            <button type="button" class="entfernen link">Schritt entfernen</button>
+          </div>
+          <div class="raster">
+            <div class="feld"><label data-fuer="bezeichnung">Bezeichnung *</label><input data-feld="bezeichnung" required autocomplete="off"></div>
+            <div class="feld"><label data-fuer="rolle">Ausführende Rolle *</label><input data-feld="rolle" required autocomplete="off"></div>
+            <div class="feld"><label data-fuer="kundenaktion">Kundenaktion</label><textarea data-feld="kundenaktion" rows="2"></textarea></div>
+            <div class="feld"><label data-fuer="frontstage">Frontstage</label><textarea data-feld="frontstage" rows="2"></textarea></div>
+            <div class="feld"><label data-fuer="backstage">Backstage</label><textarea data-feld="backstage" rows="2"></textarea></div>
+            <div class="feld"><label data-fuer="unterstuetzung">Unterstützung (Systeme, Hilfsmittel)</label><textarea data-feld="unterstuetzung" rows="2"></textarea></div>
+            <div class="feld breit"><label data-fuer="painpoint">Painpoint</label><textarea data-feld="painpoint" rows="2"></textarea></div>
+          </div>
+        </li>
+      </template>
+    </section>
+
+    <!-- 2 Ist-Blueprint -->
+    <section id="ansicht-ist-blueprint" class="ansicht" hidden>
+      <h1 tabindex="-1">Ist-Service-Blueprint</h1>
+      <p>Der Prozess auf vier Ebenen: Kundenaktion, Frontstage, Backstage und Unterstützung, darunter die Painpoints.</p>
+      <div id="ist-steckbrief"></div>
+      <div id="ist-blueprint"></div>
+    </section>
+
+    <!-- 3 Ist-BPMN -->
+    <section id="ansicht-ist-bpmn" class="ansicht" hidden>
+      <h1 tabindex="-1">Ist-Prozess als BPMN 2.0</h1>
+      <p>Ein Pool für den Prozess, eine Bahn je Rolle. Painpoints stehen als Anmerkungen über den Aufgaben. Die Angaben zu Kundenaktion, Frontstage, Backstage und Unterstützung stecken als Dokumentation in jeder Aufgabe.</p>
+      <div class="aktionen">
+        <button type="button" id="ist-bpmn-download" class="primaer">BPMN-XML herunterladen</button>
+        <button type="button" id="ist-bpmn-kopieren" class="sekundaer">XML kopieren</button>
+      </div>
+      <p id="ist-bpmn-status" class="status" role="status" aria-live="polite"></p>
+      <div id="ist-bpmn"></div>
+      <p class="hilfe">Import in Signavio: im Explorer über die Importfunktion für „BPMN 2.0 XML“ die heruntergeladene .bpmn-Datei wählen. Die Datei enthält die Koordinaten, die Anordnung bleibt erhalten.</p>
+    </section>
+
+    <!-- 4 Soll-Blueprint -->
+    <section id="ansicht-soll-blueprint" class="ansicht" hidden>
+      <h1 tabindex="-1">Soll-Blueprint</h1>
+      <p>Der Soll-Blueprint startet als Kopie des Ist-Stands. Alle Angaben sind hier frei änderbar; angenommene Vorschläge erscheinen als Maßnahmen beim jeweiligen Schritt und angenommene Quality Gates als Prüfung im Soll-BPMN.</p>
+
+      <div id="soll-ist-geaendert" class="banner" role="status" hidden>
+        <p>Der Ist-Stand wurde geändert, nachdem der Soll-Blueprint bearbeitet wurde.</p>
+        <button type="button" id="soll-neu" class="sekundaer">Soll neu aus Ist aufbauen</button>
+      </div>
+
+      <section class="karte">
+        <h2>Probleme und Zielsetzungen</h2>
+        <div class="zwei-spalten">
+          <div>
+            <h3 id="probleme-titel">Probleme</h3>
+            <ul id="probleme" class="eintraege" aria-labelledby="probleme-titel"></ul>
+            <button type="button" id="problem-hinzu" class="sekundaer">+ Problem hinzufügen</button>
+          </div>
+          <div>
+            <h3 id="ziele-titel">Zielsetzungen</h3>
+            <ul id="ziele" class="eintraege" aria-labelledby="ziele-titel"></ul>
+            <button type="button" id="ziel-hinzu" class="sekundaer">+ Ziel hinzufügen</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="karte">
+        <h2>Vorschläge</h2>
+        <p>Vorschläge zu Verbesserung, Automatisierung, Quality Gates und IKS-Maßnahmen. Annehmen übernimmt sie in den Soll-Blueprint, Ablehnen blendet sie aus der Auswahl aus.</p>
+        <div class="aktionen">
+          <button type="button" id="ki-vorschlaege" class="primaer" hidden>KI-Vorschläge erzeugen</button>
+          <button type="button" id="regel-vorschlaege" class="sekundaer">Regelbasierte Vorschläge erzeugen</button>
+          <button type="button" id="ki-abbrechen" class="link" hidden>Abbrechen</button>
+        </div>
+        <p id="ki-hinweis" class="hilfe" hidden>Für KI-Vorschläge werden Steckbrief, Soll-Schritte, Probleme und Ziele dieses Vorgangs an Claude gesendet. Nur erfundene Daten verwenden.</p>
+        <p id="vorschlag-status" class="status" role="status" aria-live="polite"></p>
+        <div class="filter" role="group" aria-label="Vorschläge filtern">
+          <label><input type="checkbox" id="zeige-abgelehnt"> Abgelehnte anzeigen</label>
+        </div>
+        <div id="vorschlaege"></div>
+      </section>
+
+      <section class="karte">
+        <h2>Soll-Blueprint bearbeiten</h2>
+        <div id="soll-tabelle"></div>
+        <div class="aktionen">
+          <button type="button" id="soll-schritt-hinzu" class="sekundaer">+ Schritt am Ende hinzufügen</button>
+        </div>
+        <div id="soll-uebergreifend"></div>
+      </section>
+
+      <section class="karte">
+        <h2>Soll-Prozess als BPMN 2.0</h2>
+        <div class="aktionen">
+          <button type="button" id="soll-bpmn-download" class="primaer">Soll-BPMN-XML herunterladen</button>
+          <button type="button" id="soll-bpmn-kopieren" class="sekundaer">XML kopieren</button>
+        </div>
+        <p id="soll-bpmn-status" class="status" role="status" aria-live="polite"></p>
+        <div id="soll-bpmn"></div>
+      </section>
     </section>
   </main>
+
+  <dialog id="bestaetigung" aria-labelledby="bestaetigung-titel">
+    <h2 id="bestaetigung-titel">Nicht gespeicherte Änderungen</h2>
+    <p id="bestaetigung-text"></p>
+    <div class="aktionen">
+      <button type="button" value="nein" class="sekundaer">Abbrechen</button>
+      <button type="button" value="ja" class="primaer">Fortfahren</button>
+    </div>
+  </dialog>
 </body>
 </html>
