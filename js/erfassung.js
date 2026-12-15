@@ -121,4 +121,14 @@ form.addEventListener('submit', (e) => {
   auswertung.hidden = false;
   auswertung.querySelector('h2').focus();
   document.getElementById('export').onclick = () => exportiere(daten);
+  const kopierStatus = document.getElementById('kopier-status');
+  kopierStatus.textContent = '';
+  document.getElementById('kopieren').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(daten, null, 2));
+      kopierStatus.textContent = 'JSON in die Zwischenablage kopiert.';
+    } catch {
+      kopierStatus.textContent = 'Kopieren wurde vom Browser blockiert.';
+    }
+  };
 });

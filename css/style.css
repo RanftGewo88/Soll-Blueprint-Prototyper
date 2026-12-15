@@ -159,6 +159,7 @@ button {
 button:disabled { opacity: .5; cursor: not-allowed; }
 
 .ergebnis { margin-top: 2rem; }
+.aktionen { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* Blueprint */
 .blueprint-scroll { overflow-x: auto; background: var(--farbe-oberflaeche); border: 1px solid var(--farbe-rand); border-radius: var(--radius); margin: var(--abstand) 0; }

@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
   <title>Prozess erfassen – Soll-Blueprint Prototyper</title>
+  <meta name="claude:search" content="Erfassungsformular eines Prototyps für Prozess- und Service Design: Steckbrief und Prozessschritte eingeben, Pflichtfelder werden sofort geprüft, daraus entsteht ein Ist-Service-Blueprint. Ergebnis als JSON exportieren oder kopieren.">
   <link rel="stylesheet" href="./css/style.css">
   <script type="module" src="./js/erfassung.js"></script>
 </head>
@@ -83,7 +84,11 @@
       <div id="auswertung-steckbrief"></div>
       <div id="auswertung-blueprint"></div>
       <p>Die Daten bleiben nur in diesem Browserfenster. Zum Aufbewahren als Datei exportieren.</p>
-      <button type="button" id="export" class="sekundaer">Als JSON exportieren</button>
+      <div class="aktionen">
+        <button type="button" id="export" class="sekundaer">Als JSON exportieren</button>
+        <button type="button" id="kopieren" class="sekundaer">JSON kopieren</button>
+      </div>
+      <p id="kopier-status" class="status" role="status" aria-live="polite"></p>
     </section>
 
     <template id="schritt-vorlage">
