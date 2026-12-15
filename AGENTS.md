@@ -18,7 +18,8 @@ Status: Prototyp, nur erfundene Testdaten.
   - `js/app.js`: Einstieg, Reiter, Vorgang speichern/öffnen, Ist-Ansichten
   - `js/state.js`: Arbeitsstand im Speicher (Vorgang, Ist, Soll), Dateiformat `format: 2`
   - `js/erfassung.js`: Formular mit Pflichtfeldprüfung
-  - `js/blueprint.js`: Darstellung Steckbrief und Ist-Blueprint
+  - `js/blueprint.js`: Darstellung Steckbrief, Ebenen-Liste
+  - `js/editor.js`: bearbeitbare Blueprint-Tabelle (Ist und Soll) und Prozessbild, das automatisch aus den Schritten gezeichnet wird
   - `js/bpmn.js`: Layout, SVG und BPMN-2.0-XML mit BPMN DI (Koordinaten)
   - `js/soll.js`: Soll-Reiter (Probleme/Ziele, Vorschläge, bearbeitbare Tabelle, Soll-BPMN)
   - `js/vorschlaege.js`: regelbasierte Vorschläge und KI über `claude.use('sample')` (nur in claude.ai)
@@ -38,5 +39,6 @@ Status: Prototyp, nur erfundene Testdaten.
 - Barrierefreiheit: beschriftete Felder, Fehlermeldungen per `aria-describedby`, Bedienelemente mindestens 44 px.
 
 ## Stolperfallen
+- BPMN-Bilder werden nur aus den Blueprint-Schritten erzeugt; bearbeitet wird ausschließlich im Blueprint (Wunsch der Fachseite).
 - `index.html` direkt per Doppelklick (file://) kann `daten.json` nicht laden; immer über einen lokalen Webserver starten.
 - Prüfregel: Pflichtfelder gelten auch als offen, wenn „unklar“ eingetragen ist.

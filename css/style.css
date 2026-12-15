@@ -266,3 +266,9 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 /* ---------- Dialog ---------- */
 dialog { border: 1px solid var(--farbe-rand); border-radius: var(--radius); background: var(--farbe-oberflaeche); color: var(--farbe-text); max-width: min(32rem, 92vw); }
 dialog::backdrop { background: rgb(0 0 0 / .4); }
+
+.bpmn .bahn-flaeche { fill: transparent; }
+.blueprint.bearbeitbar th input { margin-top: .35rem; font-weight: 600; }
+.blueprint.bearbeitbar th input + input { font-weight: 400; }
+.blueprint.bearbeitbar td { min-width: 13rem; }
+.blueprint.bearbeitbar textarea { min-height: 4.5rem; resize: vertical; }

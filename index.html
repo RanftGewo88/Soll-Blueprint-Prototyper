@@ -127,15 +127,18 @@
     <!-- 2 Ist-Blueprint -->
     <section id="ansicht-ist-blueprint" class="ansicht" hidden>
       <h1 tabindex="-1">Ist-Service-Blueprint</h1>
-      <p>Der Prozess auf vier Ebenen: Kundenaktion, Frontstage, Backstage und Unterstützung, darunter die Painpoints.</p>
+      <p>Der Prozess auf vier Ebenen: Kundenaktion, Frontstage, Backstage und Unterstützung, darunter die Painpoints. Alle Angaben sind direkt bearbeitbar; Änderungen gelten sofort auch für das Ist-BPMN. Den Steckbrief änderst du im Reiter „Erfassen“.</p>
       <div id="ist-steckbrief"></div>
       <div id="ist-blueprint"></div>
+      <div class="aktionen">
+        <button type="button" id="ist-schritt-hinzu" class="sekundaer">+ Schritt am Ende hinzufügen</button>
+      </div>
     </section>
 
     <!-- 3 Ist-BPMN -->
     <section id="ansicht-ist-bpmn" class="ansicht" hidden>
       <h1 tabindex="-1">Ist-Prozess als BPMN 2.0</h1>
-      <p>Ein Pool für den Prozess, eine Bahn je Rolle. Painpoints stehen als Anmerkungen über den Aufgaben. Die Angaben zu Kundenaktion, Frontstage, Backstage und Unterstützung stecken als Dokumentation in jeder Aufgabe.</p>
+      <p>Ein Pool für den Prozess, eine Bahn je Rolle. Painpoints stehen als Anmerkungen über den Aufgaben. Die Angaben zu Kundenaktion, Frontstage, Backstage und Unterstützung stecken als Dokumentation in jeder Aufgabe. Das Bild entsteht automatisch aus dem Ist-Blueprint: Änderungen dort (Schritte, Rollen, Reihenfolge, Painpoints) erscheinen hier sofort.</p>
       <div class="aktionen">
         <button type="button" id="ist-bpmn-download" class="primaer">BPMN-XML herunterladen</button>
         <button type="button" id="ist-bpmn-kopieren" class="sekundaer">XML kopieren</button>
@@ -203,6 +206,7 @@
           <button type="button" id="soll-bpmn-kopieren" class="sekundaer">XML kopieren</button>
         </div>
         <p id="soll-bpmn-status" class="status" role="status" aria-live="polite"></p>
+        <p class="hilfe">Das Bild folgt automatisch der Soll-Tabelle und den angenommenen Quality Gates.</p>
         <div id="soll-bpmn"></div>
       </section>
     </section>

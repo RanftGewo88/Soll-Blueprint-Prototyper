@@ -1,22 +1,13 @@
 // Reiter „Soll-Blueprint“: Probleme und Ziele, Vorschläge, bearbeitbarer Blueprint, Soll-BPMN.
 
 import { state, melde, neueId, sollAusIst } from './state.js';
-import { EBENEN } from './blueprint.js';
+import { renderSchrittTabelle, prozessbild, el, ops } from './editor.js';
 import { KATEGORIEN, regelVorschlaege, kiVorschlaege, kiVerfuegbar } from './vorschlaege.js';
-import { baueModell, alsXml, zeichne } from './bpmn.js';
+import { baueModell, alsXml } from './bpmn.js';
 import { speichereDatei, kopiere, dateiname } from './ablage.js';
 
 const $ = (id) => document.getElementById(id);
 
-function el(tag, attrs = {}, text) {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'on') for (const [ev, fn] of Object.entries(v)) n.addEventListener(ev, fn);
-    else if (v !== false && v !== undefined) n.setAttribute(k, v === true ? '' : v);
-  }
-  if (text !== undefined) n.textContent = text;
-  return n;
-}
 
 const katTitel = (key) => KATEGORIEN.find((k) => k.key === key)?.titel || key;
 const angenommen = () => state.soll.vorschlaege.filter((v) => v.status === 'angenommen');
@@ -26,7 +17,7 @@ function geaendert(strukturell = false) {
   state.soll.bearbeitet = true;
   melde('soll');
   if (strukturell) renderSoll();
-  else planeBpmn();
+  else bild?.spaeter();
 }
 
 // ---------- Probleme und Ziele ----------
@@ -136,88 +127,29 @@ async function erzeugeKi() {
 
 // ---------- Bearbeitbarer Soll-Blueprint ----------
 
-function verschiebe(i, d) {
-  const s = state.soll.schritte;
-  const j = i + d;
-  if (j < 0 || j >= s.length) return;
-  [s[i], s[j]] = [s[j], s[i]];
-  geaendert(true);
-}
-
-function neuerSollSchritt(pos) {
-  state.soll.schritte.splice(pos, 0, { id: neueId(), bezeichnung: 'Neuer Schritt', rolle: '', kundenaktion: '', frontstage: '', backstage: '', unterstuetzung: '', painpoint: '' });
-  geaendert(true);
-}
-
-function feld(s, key, label, mehrzeilig = true) {
-  const f = mehrzeilig ? el('textarea', { rows: 3, 'aria-label': label }) : el('input', { 'aria-label': label, autocomplete: 'off' });
-  f.value = s[key] || '';
-  f.addEventListener('input', () => { s[key] = f.value; geaendert(); });
-  return f;
+function massnahmenZelle(td, s) {
+  const ul = el('ul', { class: 'massnahmen' });
+  for (const v of angenommenFuer(s.id)) {
+    const li = el('li');
+    li.append(el('span', { class: `marke kat-${v.kategorie}` }, katTitel(v.kategorie)), el('span', {}, ` ${v.titel} `),
+      el('button', { type: 'button', class: 'link', 'aria-label': `Maßnahme ${v.titel} zurücknehmen`, on: { click: () => { v.status = 'offen'; geaendert(true); } } }, 'zurücknehmen'));
+    ul.append(li);
+  }
+  td.append(ul);
 }
 
 function renderTabelle() {
-  const ziel = $('soll-tabelle');
-  ziel.replaceChildren();
-  const schritte = state.soll.schritte;
-  if (!schritte.length) {
-    ziel.append(el('p', { class: 'leer' }, 'Noch keine Soll-Schritte. Ist-Stand erfassen oder einen Schritt hinzufügen.'));
-    return;
-  }
-  const wrap = el('div', { class: 'blueprint-scroll', tabindex: 0, role: 'region', 'aria-label': 'Soll-Blueprint, horizontal scrollbar' });
-  const t = el('table', { class: 'blueprint soll' });
-  t.append(el('caption', {}, 'Soll-Service-Blueprint (bearbeitbar): Ebenen je Prozessschritt'));
-  const kopf = el('tr');
-  kopf.append(el('th', { scope: 'col' }, 'Ebene'));
-  schritte.forEach((s, i) => {
-    const th = el('th', { scope: 'col' });
-    const n = i + 1;
-    th.append(el('span', { class: 'nr' }, String(n)));
-    th.append(feld(s, 'bezeichnung', `Schritt ${n}: Bezeichnung`, false));
-    const rolle = feld(s, 'rolle', `Schritt ${n}: Rolle`, false);
-    rolle.placeholder = 'Rolle';
-    th.append(rolle);
-    const akt = el('div', { class: 'spalten-aktionen' });
-    akt.append(
-      el('button', { type: 'button', class: 'mini', 'aria-label': `Schritt ${n} nach links`, disabled: i === 0, on: { click: () => verschiebe(i, -1) } }, '←'),
-      el('button', { type: 'button', class: 'mini', 'aria-label': `Schritt ${n} nach rechts`, disabled: i === schritte.length - 1, on: { click: () => verschiebe(i, 1) } }, '→'),
-      el('button', { type: 'button', class: 'mini', 'aria-label': `Neuen Schritt nach Schritt ${n} einfügen`, on: { click: () => neuerSollSchritt(i + 1) } }, '+'),
-      el('button', { type: 'button', class: 'mini gefahr', 'aria-label': `Schritt ${n} entfernen`, on: { click: () => { schritte.splice(i, 1); geaendert(true); } } }, '×'),
-    );
-    th.append(akt);
-    kopf.append(th);
+  renderSchrittTabelle($('soll-tabelle'), {
+    schritte: state.soll.schritte,
+    titel: 'Soll-Service-Blueprint',
+    painpointTitel: 'Painpoint (verbleibend)',
+    zusatz: { titel: 'Maßnahmen', render: massnahmenZelle },
+    onChange: (strukturell) => geaendert(strukturell),
   });
-  const thead = el('thead');
-  thead.append(kopf);
-  const tbody = el('tbody');
-  for (const e of [...EBENEN, { key: 'painpoint', titel: 'Painpoint (verbleibend)' }]) {
-    const tr = el('tr', { class: `ebene-${e.key}` });
-    tr.append(el('th', { scope: 'row' }, e.titel));
-    schritte.forEach((s, i) => { const td = el('td'); td.append(feld(s, e.key, `${e.titel}, Schritt ${i + 1}`)); tr.append(td); });
-    tbody.append(tr);
-  }
-  const mtr = el('tr', { class: 'ebene-massnahmen' });
-  mtr.append(el('th', { scope: 'row' }, 'Maßnahmen'));
-  for (const s of schritte) {
-    const td = el('td');
-    const ul = el('ul', { class: 'massnahmen' });
-    for (const v of angenommenFuer(s.id)) {
-      const li = el('li');
-      li.append(el('span', { class: `marke kat-${v.kategorie}` }, katTitel(v.kategorie)), el('span', {}, ` ${v.titel} `),
-        el('button', { type: 'button', class: 'link', 'aria-label': `Maßnahme ${v.titel} zurücknehmen`, on: { click: () => { v.status = 'offen'; geaendert(true); } } }, 'zurücknehmen'));
-      ul.append(li);
-    }
-    td.append(ul);
-    mtr.append(td);
-  }
-  tbody.append(mtr);
-  t.append(thead, tbody);
-  wrap.append(t);
-  ziel.append(wrap);
 
   const ueber = $('soll-uebergreifend');
   ueber.replaceChildren();
-  const allg = angenommen().filter((v) => !v.schrittId || !schritte.some((s) => s.id === v.schrittId));
+  const allg = angenommen().filter((v) => !v.schrittId || !state.soll.schritte.some((x) => x.id === v.schrittId));
   if (allg.length) {
     ueber.append(el('h3', {}, 'Übergreifende Maßnahmen'));
     const ul = el('ul', { class: 'massnahmen' });
@@ -232,6 +164,7 @@ function renderTabelle() {
 
 // ---------- Soll-BPMN ----------
 
+
 export function sollModell() {
   const schritte = state.soll.schritte.map((s) => ({ ...s, massnahmen: angenommenFuer(s.id) }));
   const qualityGates = [];
@@ -244,15 +177,8 @@ export function sollModell() {
   return baueModell(prozess, schritte, { qualityGates, titel: `${prozess.name || 'Prozess'} (Soll)` });
 }
 
-let bpmnTimer;
-function planeBpmn() {
-  clearTimeout(bpmnTimer);
-  bpmnTimer = setTimeout(renderBpmn, 400);
-}
-function renderBpmn() {
-  if (!state.soll.schritte.length) { $('soll-bpmn').replaceChildren(); return; }
-  zeichne($('soll-bpmn'), sollModell(), 'Soll-Prozess als BPMN-Diagramm');
-}
+let bild;
+function renderBpmn() { bild?.render(); }
 
 // ---------- Gesamt ----------
 
@@ -287,7 +213,17 @@ export function initSoll() {
   $('ki-vorschlaege').addEventListener('click', erzeugeKi);
   $('ki-abbrechen').addEventListener('click', () => kiAbbruch?.abort());
   $('zeige-abgelehnt').addEventListener('change', renderVorschlaege);
-  $('soll-schritt-hinzu').addEventListener('click', () => neuerSollSchritt(state.soll.schritte.length));
+  $('soll-schritt-hinzu').addEventListener('click', () => {
+    const letzte = state.soll.schritte[state.soll.schritte.length - 1];
+    ops.einfuegen(state.soll.schritte, state.soll.schritte.length, letzte);
+    geaendert(true);
+  });
+  bild = prozessbild({
+    bild: $('soll-bpmn'),
+    titel: 'Soll-Prozess als BPMN-Diagramm',
+    modell: sollModell,
+    schritte: () => state.soll.schritte,
+  });
   $('soll-neu').addEventListener('click', () => {
     sollAusIst();
     zeigeIstGeaendert(false);

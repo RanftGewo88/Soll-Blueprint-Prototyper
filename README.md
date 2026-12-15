@@ -6,8 +6,8 @@ Web-Prototyp für Prozess- und Service Designer*innen. Fachbereiche erfassen ein
 
 ## Reiter
 1. **Erfassen:** Steckbrief und Prozessschritte. Pflichtfelder werden sofort geprüft; leere oder als „unklar“ markierte Pflichtfelder und Schritte ohne Rolle werden als Rückfrage gemeldet.
-2. **Ist-Blueprint:** Kundenaktion, Frontstage, Backstage, Unterstützung, Painpoints.
-3. **Ist-BPMN:** Pool mit einer Bahn je Rolle, Start, Aufgaben, Ende, Painpoints als Anmerkungen. Download als `.bpmn` (BPMN 2.0 XML mit Diagramm-Koordinaten) für den Import in Signavio.
+2. **Ist-Blueprint:** Kundenaktion, Frontstage, Backstage, Unterstützung, Painpoints. Direkt in der Tabelle bearbeitbar (Texte, Rollen, Reihenfolge, Schritte hinzufügen/entfernen). Ist der Soll-Blueprint noch unverändert, zieht er mit; sonst erscheint dort ein Hinweis.
+3. **Ist-BPMN:** Pool mit einer Bahn je Rolle, Start, Aufgaben, Ende, Painpoints als Anmerkungen. Download als `.bpmn` (BPMN 2.0 XML mit Diagramm-Koordinaten) für den Import in Signavio. Das Bild wird nicht separat bearbeitet, sondern folgt automatisch dem Ist-Blueprint.
 4. **Soll-Blueprint:** startet als Kopie des Ist-Stands und ist frei bearbeitbar (Texte, Rollen, Reihenfolge, Schritte hinzufügen/entfernen). Dazu:
    - Bereich für **Probleme** (vorbelegt aus den Painpoints) und **Zielsetzungen**
    - **Vorschläge** zu Verbesserung, Automatisierungspotenzial, Quality Gates und IKS-Maßnahmen, jeweils annehmen oder ablehnen. Angenommene Vorschläge stehen als Maßnahmen beim Schritt; angenommene Quality Gates werden im Soll-BPMN zur Prüfung (Gateway mit Rücksprung).

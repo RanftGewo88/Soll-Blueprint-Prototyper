@@ -50,6 +50,7 @@ export function baueModell(prozess, schritte, opts = {}) {
     const task = {
       id: id('Task'),
       typ: 'task',
+      index: i,
       name: s.bezeichnung || `Schritt ${i + 1}`,
       doku: [
         s.kundenaktion && `Kundenaktion: ${s.kundenaktion}`,
@@ -223,9 +224,12 @@ export function zeichne(ziel, m, titel) {
   for (const b of m.bahnen) {
     svg.append(s('rect', { x: b.x, y: b.y, width: b.w, height: b.h, class: 'bahn' }));
     svg.append(s('line', { x1: b.x + BAHN_KOPF, y1: b.y, x2: b.x + BAHN_KOPF, y2: b.y + b.h, class: 'bahn-linie' }));
+    const bg = s('g', { class: 'bahn-kopf' });
+    bg.append(s('rect', { x: b.x, y: b.y, width: BAHN_KOPF, height: b.h, class: 'bahn-flaeche' }));
     const lt = s('text', { class: 'bahn-text', 'text-anchor': 'middle', transform: `translate(${b.x + 19} ${b.y + b.h / 2}) rotate(-90)` });
     umbrechen(b.name, 18).slice(0, 2).forEach((z, i, arr) => lt.append(s('tspan', { x: 0, y: (i - (arr.length - 1) / 2) * 13 }, z)));
-    svg.append(lt);
+    bg.append(lt);
+    svg.append(bg);
   }
 
   for (const f of m.fluesse) {

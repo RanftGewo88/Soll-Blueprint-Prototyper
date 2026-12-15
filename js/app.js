@@ -1,8 +1,9 @@
 // Einstieg: Reiter, Vorgangsleiste, Ist-Ansichten.
 
-import { state, abonniere, melde, setzeIst, ladeDaten, alsDatei, neuerVorgang } from './state.js';
-import { renderBlueprint, renderSteckbrief } from './blueprint.js';
-import { baueModell, alsXml, zeichne } from './bpmn.js';
+import { state, abonniere, melde, setzeIst, ladeDaten, alsDatei, neuerVorgang, sollAusIst } from './state.js';
+import { renderSteckbrief } from './blueprint.js';
+import { baueModell, alsXml } from './bpmn.js';
+import { renderSchrittTabelle, prozessbild, ops } from './editor.js';
 import { initErfassung, fuelleFormular } from './erfassung.js';
 import { initSoll, renderSoll, sollModell, zeigeIstGeaendert } from './soll.js';
 import {
@@ -37,19 +38,32 @@ function geheZu(name) {
 
 // ---------- Ist ----------
 
+/** Ist wurde im Blueprint geändert; das BPMN-Bild wird beim Öffnen des Reiters neu erzeugt. */
+function istGeaendert(strukturell) {
+  melde('ist');
+  if (!state.soll.bearbeitet) sollAusIst();
+  else zeigeIstGeaendert(true);
+  if (strukturell) renderIstTabelle();
+}
+
+function renderIstTabelle() {
+  renderSchrittTabelle($('ist-blueprint'), {
+    schritte: state.ist.schritte,
+    titel: 'Ist-Service-Blueprint',
+    onChange: istGeaendert,
+  });
+}
+
 function renderIst() {
   renderSteckbrief($('ist-steckbrief'), state.ist.prozess);
-  renderBlueprint($('ist-blueprint'), state.ist.schritte);
+  renderIstTabelle();
 }
 
 const istModell = () => baueModell(state.ist.prozess, state.ist.schritte, { titel: state.ist.prozess.name || 'Prozess (Ist)' });
 
+let istBild;
 function renderIstBpmn() {
-  if (!state.ist.schritte.length) {
-    $('ist-bpmn').replaceChildren(Object.assign(document.createElement('p'), { className: 'leer', textContent: 'Noch kein Ist-Stand erfasst.' }));
-    return;
-  }
-  zeichne($('ist-bpmn'), istModell(), 'Ist-Prozess als BPMN-Diagramm');
+  istBild.render();
 }
 
 // ---------- Vorgang ----------
@@ -139,6 +153,17 @@ function init() {
     geheZu('ist-blueprint');
   });
   initSoll();
+  istBild = prozessbild({
+    bild: $('ist-bpmn'),
+    titel: 'Ist-Prozess als BPMN-Diagramm',
+    modell: istModell,
+    schritte: () => state.ist.schritte,
+  });
+  $('ist-schritt-hinzu').addEventListener('click', () => {
+    const s = state.ist.schritte;
+    ops.einfuegen(s, s.length, s[s.length - 1]);
+    istGeaendert(true);
+  });
 
   abonniere(() => { ungespeichert = true; });
   window.addEventListener('beforeunload', (e) => { if (ungespeichert) e.preventDefault(); });
