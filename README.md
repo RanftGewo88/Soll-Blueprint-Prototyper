@@ -21,7 +21,7 @@ python3 -m http.server 8000
 Dann im Browser http://localhost:8000 öffnen.
 
 ## Vor einer Nutzung durch andere
-Sobald Fachbereiche konzernweit damit arbeiten oder echte Daten verarbeitet werden, wird aus dem Prototyp eine Entwicklung. Dann sind nötig: Ablage in Azure DevOps, Gewobag-Corporate-Design statt der Platzhalterfarben, PWA-Grundgerüst, automatisierte Tests (inkl. Barrierefreiheit nach WCAG 2.1 AA), Dokumentation nach Gewobag-Standard und Abstimmung mit der IT.
+Sobald Fachbereiche konzernweit damit arbeiten oder echte Daten verarbeitet werden, wird aus dem Prototyp eine Entwicklung. Dann sind nötig: Ablage in Azure DevOps, Abgleich des Dunkelmodus und der Schrift mit dem Gewobag-Corporate-Design, PWA-Grundgerüst, automatisierte Tests (inkl. Barrierefreiheit nach WCAG 2.1 AA), Dokumentation nach Gewobag-Standard und Abstimmung mit der IT.
 
 ## Verantwortlich
 [TODO: Verantwortliche Rolle bzw. Team eintragen]

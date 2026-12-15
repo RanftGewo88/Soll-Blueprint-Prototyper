@@ -1,41 +1,76 @@
-/* Design-Tokens. Platzhalterwerte: vor einer Nutzung durch andere durch das Gewobag-Corporate-Design ersetzen. */
+/* Design-Tokens nach der Gewobag UI Farbpalette (Variante B, V11).
+   Die Skalen stehen 1:1 aus der Palette; darunter die Rollen, die die Oberfläche nutzt.
+   Der Dunkelmodus ist aus denselben Skalen abgeleitet (in der Palette nicht festgelegt). */
 :root {
   color-scheme: light dark;
-  --farbe-text: #1a1a1a;
-  --farbe-text-leise: #555;
-  --farbe-hintergrund: #ffffff;
-  --farbe-flaeche: #f3f4f6;
-  --farbe-rand: #c9ccd1;
-  --farbe-akzent: #005a9c;
-  --farbe-akzent-text: #ffffff;
-  --farbe-fehler: #b00020;
-  --farbe-hinweis: #fff4ce;
-  --ebene-kunde: #e6f0fa;
-  --ebene-front: #eaf6ec;
-  --ebene-back: #f4eefa;
-  --ebene-support: #f5f5f5;
-  --painpoint: #fde8e8;
+
+  --primary-50: #E8F6FA; --primary-100: #D8F0F7; --primary-200: #B7E3EF; --primary-350: #81D0E4;
+  --primary-500: #3ABDD8; --primary-600: #0391A9; --primary-700: #006678; --primary-800: #003E49;
+  --neutral-50: #F7F6F5; --neutral-100: #EBEAE9; --neutral-200: #D2D1D0; --neutral-350: #AAA9A8;
+  --neutral-500: #7F7E7D; --neutral-600: #5F5E5D; --neutral-700: #3B3B38; --neutral-800: #1A1A19;
+  --accent-50: #F7EFF4; --accent-100: #EBDCE5; --accent-200: #D3B6C9; --accent-350: #AE80A0;
+  --accent-500: #884B79; --accent-600: #6E2860; --accent-700: #4B1040; --accent-800: #290022;
+  --warning-50: #FDF8D8; --warning-100: #FBF3C8; --warning-200: #F6E9A7; --warning-350: #F1DA6F;
+  --warning-500: #ECC900; --warning-650: #AC8200; --warning-800: #694400;
+  --success-50: #E0F4EA; --success-100: #CDEDDC; --success-200: #A8DEBF; --success-350: #6FC691;
+  --success-500: #2EAD5E; --success-650: #007739; --success-800: #00431D;
+  --error-50: #FAE4E8; --error-100: #FAD2D9; --error-200: #F7AFBA; --error-350: #EE7889;
+  --error-500: #E03355; --error-650: #A90135; --error-800: #6B001E;
+
+  /* Rollen (hell) */
+  --farbe-text: var(--neutral-800);
+  --farbe-text-leise: var(--neutral-600);
+  --farbe-hintergrund: var(--neutral-50);   /* Seitenhintergrund */
+  --farbe-oberflaeche: #FFFFFF;             /* Karten, Felder, Tabellen */
+  --farbe-flaeche: var(--neutral-100);      /* Kopfzeile, Tabellenköpfe */
+  --farbe-rand: var(--neutral-200);
+  --farbe-rand-feld: var(--neutral-500);    /* Eingabefelder: mind. 3:1 zum Hintergrund */
+  --farbe-cta: var(--primary-500);          /* Primary Button, aktive Navigation */
+  --farbe-cta-hover: var(--primary-350);
+  --farbe-cta-text: var(--neutral-800);
+  --farbe-link: var(--primary-700);
+  --farbe-outline-rand: var(--primary-350);
+  --farbe-fokus: var(--accent-500);
+  --farbe-marke-zahl: var(--primary-700);
+  --farbe-marke-zahl-text: #FFFFFF;
+  --farbe-fehler: var(--error-650);
+  --farbe-hinweis: var(--warning-100);
+  --farbe-sichtlinie: var(--neutral-600);
+  --ebene-kunde: var(--primary-50);
+  --ebene-front: var(--success-50);
+  --ebene-back: var(--accent-50);
+  --ebene-support: var(--neutral-100);
+  --painpoint: var(--error-50);
+  --painpoint-rand: var(--error-650);
+
   --schrift: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --abstand: 1rem;
-  --radius: 6px;
+  --radius: 9px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --farbe-text: #ececec;
-    --farbe-text-leise: #b5b5b5;
-    --farbe-hintergrund: #16181b;
-    --farbe-flaeche: #22252a;
-    --farbe-rand: #464a52;
-    --farbe-akzent: #6cb4f0;
-    --farbe-akzent-text: #0b1620;
-    --farbe-fehler: #ff8a8a;
-    --farbe-hinweis: #3b3416;
-    --ebene-kunde: #1d2c3b;
-    --ebene-front: #1d3324;
-    --ebene-back: #2c2238;
-    --ebene-support: #26282c;
-    --painpoint: #43201f;
+    --farbe-text: var(--neutral-50);
+    --farbe-text-leise: var(--neutral-200);
+    --farbe-hintergrund: var(--neutral-800);
+    --farbe-oberflaeche: #242423;
+    --farbe-flaeche: var(--neutral-700);
+    --farbe-rand: var(--neutral-600);
+    --farbe-rand-feld: var(--neutral-500);
+    --farbe-link: var(--primary-350);
+    --farbe-outline-rand: var(--primary-600);
+    --farbe-fokus: var(--accent-350);
+    --farbe-marke-zahl: var(--primary-500);
+    --farbe-marke-zahl-text: var(--neutral-800);
+    --farbe-fehler: var(--error-350);
+    --farbe-hinweis: var(--warning-800);
+    --farbe-sichtlinie: var(--neutral-350);
+    --ebene-kunde: var(--primary-800);
+    --ebene-front: var(--success-800);
+    --ebene-back: var(--accent-800);
+    --ebene-support: var(--neutral-700);
+    --painpoint: var(--error-800);
+    --painpoint-rand: var(--error-350);
   }
 }
 
@@ -52,9 +87,9 @@ body {
 
 main { max-width: 72rem; margin: 0 auto; padding: var(--abstand); }
 
-a { color: var(--farbe-akzent); }
+a { color: var(--farbe-link); }
 
-:focus-visible { outline: 3px solid var(--farbe-akzent); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--farbe-fokus); outline-offset: 2px; }
 
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: var(--abstand); top: var(--abstand); background: var(--farbe-hintergrund); padding: .5rem; z-index: 10; }
@@ -66,7 +101,7 @@ a { color: var(--farbe-akzent); }
 .produkt { margin: 0; font-weight: 700; }
 .kopf ul { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .kopf a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; border-radius: var(--radius); text-decoration: none; }
-.kopf a[aria-current="page"] { background: var(--farbe-akzent); color: var(--farbe-akzent-text); }
+.kopf a[aria-current="page"] { background: var(--farbe-cta); color: var(--farbe-cta-text); font-weight: 600; }
 
 .banner { background: var(--farbe-hinweis); padding: .5rem .75rem; border-radius: var(--radius); }
 .status { color: var(--farbe-text-leise); min-height: 1.5em; }
@@ -74,6 +109,7 @@ a { color: var(--farbe-akzent); }
 
 .karte, fieldset {
   border: 1px solid var(--farbe-rand); border-radius: var(--radius); padding: var(--abstand); margin: 0 0 var(--abstand);
+  background: var(--farbe-oberflaeche);
 }
 legend { font-weight: 700; padding: 0 .25rem; }
 
@@ -89,10 +125,10 @@ legend { font-weight: 700; padding: 0 .25rem; }
 .feld { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; }
 label { font-weight: 600; }
 input, textarea {
-  font: inherit; color: inherit; background: var(--farbe-hintergrund);
-  border: 1px solid var(--farbe-rand); border-radius: var(--radius); padding: .5rem; min-height: 44px; width: 100%;
+  font: inherit; color: inherit; background: var(--farbe-oberflaeche);
+  border: 1px solid var(--farbe-rand-feld); border-radius: var(--radius); padding: .5rem; min-height: 44px; width: 100%;
 }
-input[type="file"] { border: none; padding-left: 0; }
+input[type="file"] { border: none; padding-left: 0; background: transparent; }
 [aria-invalid="true"] { border-color: var(--farbe-fehler); border-width: 2px; }
 .hilfe { color: var(--farbe-text-leise); font-size: .9rem; }
 .feldfehler { color: var(--farbe-fehler); font-size: .9rem; font-weight: 600; }
@@ -113,17 +149,19 @@ input[type="file"] { border: none; padding-left: 0; }
 
 button {
   font: inherit; min-height: 44px; padding: 0 1rem; border-radius: var(--radius); cursor: pointer;
-  border: 2px solid var(--farbe-akzent);
+  border: 2px solid transparent;
 }
-.primaer { background: var(--farbe-akzent); color: var(--farbe-akzent-text); font-weight: 700; }
-.sekundaer { background: transparent; color: var(--farbe-akzent); }
-.link { border: none; background: none; color: var(--farbe-akzent); text-decoration: underline; padding: 0 .25rem; }
+.primaer { background: var(--farbe-cta); color: var(--farbe-cta-text); font-weight: 600; }
+.primaer:hover { background: var(--farbe-cta-hover); }
+.sekundaer { background: transparent; color: var(--farbe-link); border: 1.5px solid var(--farbe-outline-rand); font-weight: 600; }
+.sekundaer:hover { background: var(--ebene-kunde); }
+.link { border: none; background: none; color: var(--farbe-link); text-decoration: underline; padding: 0 .25rem; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 
 .ergebnis { margin-top: 2rem; }
 
 /* Blueprint */
-.blueprint-scroll { overflow-x: auto; border: 1px solid var(--farbe-rand); border-radius: var(--radius); margin: var(--abstand) 0; }
+.blueprint-scroll { overflow-x: auto; background: var(--farbe-oberflaeche); border: 1px solid var(--farbe-rand); border-radius: var(--radius); margin: var(--abstand) 0; }
 .blueprint { border-collapse: collapse; min-width: 100%; }
 .blueprint caption { text-align: left; padding: .5rem; color: var(--farbe-text-leise); font-size: .9rem; }
 .blueprint th, .blueprint td { border: 1px solid var(--farbe-rand); padding: .5rem; vertical-align: top; text-align: left; min-width: 11rem; }
@@ -131,7 +169,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .blueprint tbody th { min-width: 8rem; position: sticky; left: 0; background: var(--farbe-flaeche); z-index: 1; }
 .blueprint .nr {
   display: inline-flex; justify-content: center; align-items: center; width: 1.6rem; height: 1.6rem;
-  border-radius: 50%; background: var(--farbe-akzent); color: var(--farbe-akzent-text); font-size: .85rem;
+  border-radius: 50%; background: var(--farbe-marke-zahl); color: var(--farbe-marke-zahl-text); font-size: .85rem;
 }
 .blueprint .rolle { display: block; font-weight: 400; color: var(--farbe-text-leise); font-size: .9rem; }
 .ebene-kundenaktion td { background: var(--ebene-kunde); }
@@ -139,8 +177,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .ebene-backstage td { background: var(--ebene-back); }
 .ebene-unterstuetzung td { background: var(--ebene-support); }
 /* Sichtbarkeitslinie zwischen Frontstage und Backstage */
-.ebene-backstage th, .ebene-backstage td { border-top: 3px dashed var(--farbe-text-leise); }
-.painpoint { display: block; background: var(--painpoint); border-left: 4px solid var(--farbe-fehler); padding: .25rem .5rem; }
+.ebene-backstage th, .ebene-backstage td { border-top: 3px dashed var(--farbe-sichtlinie); }
+.painpoint { display: block; background: var(--painpoint); border-left: 4px solid var(--painpoint-rand); padding: .25rem .5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }

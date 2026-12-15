@@ -17,7 +17,7 @@ Status: Prototyp (Version 1), nur erfundene Testdaten.
   - `index.html` + `js/uebersicht.js`: Übersicht, lädt `daten.json` und zeigt den Ist-Blueprint
   - `erfassung.html` + `js/erfassung.js`: Erfassungsformular mit Pflichtfeldprüfung und JSON-Export
   - `js/blueprint.js`: gemeinsame Darstellung von Steckbrief und Blueprint
-  - `css/style.css`: Design-Tokens (Platzhalter), Hell-/Dunkelmodus, responsive
+  - `css/style.css`: Design-Tokens nach Gewobag UI Farbpalette (Variante B, V11), Hell-/Dunkelmodus, responsive
   - `daten.json`: erfundener Beispielprozess
 - Schnittstellen: keine
 - Daten: nur erfundene Testdaten, nicht personenbezogen; nichts wird gespeichert oder übertragen
